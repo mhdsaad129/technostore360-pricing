@@ -1,4 +1,0 @@
-[tool.pyrefly]
-project-includes = ["app", "tests"]
-search-path = ["."]
-python-interpreter = ".venv/bin/python"
