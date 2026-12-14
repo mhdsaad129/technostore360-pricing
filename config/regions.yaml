@@ -1,0 +1,67 @@
+# Dynamic Multi-Region Configuration
+# Add new countries/regions here without changing application code.
+
+regions:
+  - code: "US"
+    name: "United States"
+    currency: "USD"
+    currency_symbol: "$"
+    locale: "en-US"
+    url_slug: "en-us"
+    tax_name: "Sales Tax"
+    default_tax_rate: 0.00
+    prices_include_tax: false
+    proxy_country: "us"
+    pricing_rule:
+      strategy: "undercut_lowest"
+      undercut_pct: 0.03
+      min_margin_pct: 0.15
+      competitive_band_pct: 0.03
+
+  - code: "IN"
+    name: "India"
+    currency: "INR"
+    currency_symbol: "₹"
+    locale: "en-IN"
+    url_slug: "en-in"
+    tax_name: "GST"
+    default_tax_rate: 0.18
+    prices_include_tax: false
+    proxy_country: "in"
+    pricing_rule:
+      strategy: "undercut_lowest"
+      undercut_pct: 0.05
+      min_margin_pct: 0.12
+      competitive_band_pct: 0.04
+
+  - code: "AE"
+    name: "United Arab Emirates"
+    currency: "AED"
+    currency_symbol: "AED "
+    locale: "en-AE"
+    url_slug: "en-ae"
+    tax_name: "VAT"
+    default_tax_rate: 0.05
+    prices_include_tax: true
+    proxy_country: "ae"
+    pricing_rule:
+      strategy: "undercut_lowest"
+      undercut_pct: 0.025
+      min_margin_pct: 0.18
+      competitive_band_pct: 0.03
+
+  - code: "GB"
+    name: "United Kingdom"
+    currency: "GBP"
+    currency_symbol: "£"
+    locale: "en-GB"
+    url_slug: "en-gb"
+    tax_name: "VAT"
+    default_tax_rate: 0.20
+    prices_include_tax: false
+    proxy_country: "gb"
+    pricing_rule:
+      strategy: "match_market_avg"
+      undercut_pct: 0.02
+      min_margin_pct: 0.16
+      competitive_band_pct: 0.03
