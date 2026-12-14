@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     fx_api_url: str = "https://open.er-api.com/v6/latest/USD"
     fx_api_key: str = ""
     geo_proxy_url_template: str = ""
-    scrape_rate_limit_seconds: float = 1.5
+    scrape_rate_limit_seconds: float = 0.0 if os.environ.get("VERCEL") else 1.5
     scrape_max_retries: int = 3
     regions_config_path: str = (
         str(Path(__file__).resolve().parents[2] / "config" / "regions.yaml")

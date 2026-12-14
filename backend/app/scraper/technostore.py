@@ -136,15 +136,17 @@ class TechnoStoreScraper(BaseGeoScraper):
         if live:
             try:
                 html = await self.fetch_html_static(url, region)
+                curr_match = re.search(r'"priceCurrency"\s*:\s*"([A-Z]{3})"', html)
+                detected_curr = curr_match.group(1) if curr_match else region.currency
                 jsonld_match = re.search(r'"price"\s*:\s*"([0-9]+(?:\.[0-9]+)?)"', html)
-                if jsonld_match:
+                if jsonld_match and detected_curr == region.currency:
                     raw_price = float(jsonld_match.group(1))
-                else:
+                elif not jsonld_match:
                     doc = self.soup(html)
                     price_el = doc.select_one(
                         ".product-price, [data-testid='product-price'], h1 + div, .text-3xl, .text-2xl"
                     )
-                    if price_el:
+                    if price_el and detected_curr == region.currency:
                         parsed = self.parse_price_number(price_el.get_text())
                         if parsed > 0:
                             raw_price = parsed
