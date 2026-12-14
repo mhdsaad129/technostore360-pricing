@@ -39,8 +39,10 @@ class Settings(BaseSettings):
     geo_proxy_url_template: str = ""
     scrape_rate_limit_seconds: float = 1.5
     scrape_max_retries: int = 3
-    regions_config_path: str = str(
-        Path(__file__).resolve().parents[2] / "config" / "regions.yaml"
+    regions_config_path: str = (
+        str(Path(__file__).resolve().parents[2] / "config" / "regions.yaml")
+        if (Path(__file__).resolve().parents[2] / "config" / "regions.yaml").exists()
+        else str(Path(__file__).resolve().parents[1] / "regions.yaml")
     )
 
     class Config:
